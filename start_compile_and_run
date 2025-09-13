@@ -1,0 +1,24 @@
+mkdir _build
+mkdir _install
+
+git submodule init
+git submodule update
+
+cd third_party/filter_audio
+make
+cd ../..
+python3 tools/update-bootstrap.py > src/tox_bootstrap.h
+
+rm src/branding.h src/coca/Info.olist src/android/AndroidManifest.xml
+cd icons
+ln -s utox-16x16.png  utox.png
+cd ..
+
+cd _build		
+cmake  ..
+make edit_cache
+(adjust the install prefix)
+make
+
+
+make install

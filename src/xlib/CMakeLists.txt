@@ -1,6 +1,8 @@
 project(utoxNATIVE LANGUAGES C)
 
 option(ENABLE_DBUS "Compile with dbus notification support" ON)
+option(ENABLE_XLIB_VIDEO "Enable XLib video support" ON)
+
 
 if(APPLE)
     set(ENABLE_XLIB_VIDEO 0)
@@ -18,7 +20,7 @@ endif()
 if(NOT APPLE)
     add_custom_command(OUTPUT icon.o
         COMMAND cd ${uTox_SOURCE_DIR}/ && ld -r -b binary -o ${utoxNATIVE_BINARY_DIR}/icon.o icons/utox.png
-        DEPENDS ../../icons/utox.png)
+        DEPENDS ../../../icons/utox.png)
     set_source_files_properties(icon.o PROPERTIES EXTERNAL_OBJECT true GENERATED true)
     add_library(icon STATIC icon.o)
     set_target_properties(icon PROPERTIES LINKER_LANGUAGE C)
