@@ -17,7 +17,7 @@ cd ..
 cd _build		
 cmake  ..
 make edit_cache
-(adjust the install prefix)
+(adjust the install prefix, check the toxcore and filteraudio library paths, maybe toggle advanced settings)
 make
 
 
