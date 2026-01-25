@@ -39,7 +39,7 @@ add_library(utoxNATIVE STATIC
     $<$<BOOL:${ENABLE_UNITY_MMENU}>:mmenu.c>
     screen_grab.c
     tray.c
-    $<$<BOOL:${ENABLE_XLIB_VIDEO}>:v4l.c>
+    v4l.c
     video.c
     window.c
 
