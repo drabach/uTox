@@ -191,9 +191,10 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU")
         if(ENABLE_LTO)
             ## -flto is a flag that needs to exist at link time as well,
             #  so we use some hacky save/restore to help cmake.
+            # -flto=auto uses all available cores; falls back to serial if unsupported.
             set(SAVE_CMAKE_REQUIRED_LIBRARIES "${CMAKE_REQUIRED_LIBRARIES}")
-            set(CMAKE_REQUIRED_LIBRARIES "-flto")
-            add_cflag("-flto")
+            set(CMAKE_REQUIRED_LIBRARIES "-flto=auto")
+            add_cflag("-flto=auto")
             set(CMAKE_REQUIRED_LIBRARIES "${SAVE_CMAKE_REQUIRED_LIBRARIES}")
         endif()
 
@@ -211,9 +212,10 @@ elseif(CMAKE_C_COMPILER_ID MATCHES "Clang")
     if(ENABLE_LTO)
         ## -flto is a flag that needs to exist at link time as well,
         #  so we use some hacky save/restore to help cmake.
+        # -flto=auto uses all available cores; falls back to serial if unsupported.
         set(SAVE_CMAKE_REQUIRED_LIBRARIES "${CMAKE_REQUIRED_LIBRARIES}")
-        set(CMAKE_REQUIRED_LIBRARIES "-flto")
-        add_cflag("-flto")
+        set(CMAKE_REQUIRED_LIBRARIES "-flto=auto")
+        add_cflag("-flto=auto")
         set(CMAKE_REQUIRED_LIBRARIES "${SAVE_CMAKE_REQUIRED_LIBRARIES}")
     endif()
 
